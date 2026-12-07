@@ -1,0 +1,639 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-midnight: #123448;
+  --color-deep: #0d2634;
+  --color-ice: #dceff4;
+  --color-tangerine: #ff781f;
+  --color-sand: #e8dcc8;
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  @apply bg-midnight text-ice font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tangerine);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .heading-1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-semibold;
+    text-wrap: balance;
+    background: linear-gradient(90deg, #fff, var(--color-ice));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .heading-2 {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-semibold;
+    text-wrap: balance;
+  }
+
+  .heading-4 { @apply text-3xl font-semibold; }
+  .heading-5 { @apply text-2xl font-semibold; }
+  .heading-6 { @apply text-xl font-semibold; }
+  .title-2 { @apply text-lg font-medium; }
+  .title-4 { @apply text-sm font-medium; }
+
+  .body-3 {
+    @apply text-base;
+    text-wrap: pretty;
+  }
+
+  .body-5 {
+    @apply text-sm font-medium;
+    text-wrap: pretty;
+  }
+
+  .body-6 {
+    @apply text-sm;
+    text-wrap: pretty;
+  }
+
+  .caption-3 { @apply text-xs font-semibold; }
+  .button-md { @apply text-base font-semibold; }
+
+  /* ==================================
+     FROSTED PIXEL
+     Panel kaca buram warna sand dengan border pixel:
+     4 box-shadow tipis membuat sudut "bertakik" (notch)
+     seperti UI pixel, tanpa radius.
+  ================================== */
+  .glass {
+    --pxb: rgb(232 220 200 / .26);
+    position: relative;
+    background: rgb(232 220 200 / .07);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    box-shadow:
+      0 -2px 0 0 var(--pxb),
+      0 2px 0 0 var(--pxb),
+      -2px 0 0 0 var(--pxb),
+      2px 0 0 0 var(--pxb),
+      inset 0 1px 0 rgb(255 255 255 / .1);
+    transition: box-shadow .3s ease, background-color .3s ease, transform .3s var(--ease-base);
+  }
+
+  .glass:hover { --pxb: rgb(232 220 200 / .42); }
+
+  /* Tombol kaca: saat hover berubah warna dan "pop up" ala pixel
+     (naik + bayangan pixel keras), sama seperti tombol oranye */
+  a.glass:hover,
+  button.glass:hover {
+    --pxb: rgb(232 220 200 / .6);
+    background: rgb(232 220 200 / .2);
+    transform: translateY(-4px);
+    box-shadow:
+      0 -2px 0 0 var(--pxb),
+      0 2px 0 0 var(--pxb),
+      -2px 0 0 0 var(--pxb),
+      2px 0 0 0 var(--pxb),
+      6px 8px 0 0 rgb(232 220 200 / .28);
+  }
+
+  a.glass:active,
+  button.glass:active { transform: translateY(-2px) scale(.98); }
+
+  /* Border pixel saja (untuk foto dan elemen tanpa kaca) */
+  .pxb {
+    box-shadow:
+      0 -2px 0 0 rgb(232 220 200 / .3),
+      0 2px 0 0 rgb(232 220 200 / .3),
+      -2px 0 0 0 rgb(232 220 200 / .3),
+      2px 0 0 0 rgb(232 220 200 / .3);
+  }
+
+  .btn {
+    @apply inline-flex items-center bg-tangerine px-3 py-2 text-base font-semibold text-midnight transition duration-300 hover:-translate-y-1 active:scale-[.98];
+    box-shadow:
+      0 -2px 0 0 var(--color-tangerine),
+      0 2px 0 0 var(--color-tangerine),
+      -2px 0 0 0 var(--color-tangerine),
+      2px 0 0 0 var(--color-tangerine);
+  }
+
+  .btn:hover {
+    box-shadow:
+      0 -2px 0 0 var(--color-tangerine),
+      0 2px 0 0 var(--color-tangerine),
+      -2px 0 0 0 var(--color-tangerine),
+      2px 0 0 0 var(--color-tangerine),
+      6px 8px 0 0 rgb(232 220 200 / .28);
+  }
+
+
+  /* ==================================
+     KLUSTER PIXEL (frosted sand)
+     1 elemen = 1 kluster. Piksel pertama = elemen itu sendiri,
+     sisanya dibuat dengan box-shadow. Alpha tiap piksel dibuat
+     sedikit beda supaya terlihat seperti kaca buram.
+  ================================== */
+  .pxl {
+    position: absolute;
+    z-index: -10;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px rgb(232 220 200 / .2));
+  }
+
+  .pxl-a {
+    background: rgb(232 220 200 / 0.42);
+    box-shadow:
+      20px 0px 0 0 rgb(232 220 200 / 0.28),
+      40px 0px 0 0 rgb(232 220 200 / 0.36),
+      10px 10px 0 0 rgb(232 220 200 / 0.22),
+      20px 10px 0 0 rgb(232 220 200 / 0.32),
+      40px 10px 0 0 rgb(232 220 200 / 0.4),
+      20px 20px 0 0 rgb(232 220 200 / 0.42),
+      40px 20px 0 0 rgb(232 220 200 / 0.28),
+      50px 20px 0 0 rgb(232 220 200 / 0.36),
+      10px 30px 0 0 rgb(232 220 200 / 0.22),
+      50px 30px 0 0 rgb(232 220 200 / 0.32);
+  }
+
+  .pxl-b {
+    background: rgb(232 220 200 / 0.42);
+    box-shadow:
+      30px 0px 0 0 rgb(232 220 200 / 0.28),
+      -10px 10px 0 0 rgb(232 220 200 / 0.36),
+      0px 10px 0 0 rgb(232 220 200 / 0.22),
+      20px 10px 0 0 rgb(232 220 200 / 0.32),
+      0px 20px 0 0 rgb(232 220 200 / 0.4),
+      20px 20px 0 0 rgb(232 220 200 / 0.42),
+      30px 20px 0 0 rgb(232 220 200 / 0.28),
+      -10px 30px 0 0 rgb(232 220 200 / 0.36),
+      30px 30px 0 0 rgb(232 220 200 / 0.22),
+      10px 40px 0 0 rgb(232 220 200 / 0.32);
+  }
+
+  .pxl-c {
+    background: rgb(232 220 200 / 0.42);
+    box-shadow:
+      50px 0px 0 0 rgb(232 220 200 / 0.28),
+      70px 0px 0 0 rgb(232 220 200 / 0.36),
+      -20px 10px 0 0 rgb(232 220 200 / 0.22),
+      0px 10px 0 0 rgb(232 220 200 / 0.32),
+      20px 10px 0 0 rgb(232 220 200 / 0.4),
+      30px 10px 0 0 rgb(232 220 200 / 0.42),
+      50px 10px 0 0 rgb(232 220 200 / 0.28),
+      -10px 20px 0 0 rgb(232 220 200 / 0.36),
+      20px 20px 0 0 rgb(232 220 200 / 0.22),
+      60px 20px 0 0 rgb(232 220 200 / 0.32);
+  }
+
+  .pxl-d {
+    background: rgb(232 220 200 / 0.42);
+    box-shadow:
+      10px 0px 0 0 rgb(232 220 200 / 0.28),
+      30px 0px 0 0 rgb(232 220 200 / 0.36),
+      50px 0px 0 0 rgb(232 220 200 / 0.22),
+      0px 10px 0 0 rgb(232 220 200 / 0.32),
+      20px 10px 0 0 rgb(232 220 200 / 0.4),
+      40px 10px 0 0 rgb(232 220 200 / 0.42),
+      10px 20px 0 0 rgb(232 220 200 / 0.28),
+      30px 20px 0 0 rgb(232 220 200 / 0.36),
+      40px 20px 0 0 rgb(232 220 200 / 0.22),
+      10px 30px 0 0 rgb(232 220 200 / 0.32),
+      40px 30px 0 0 rgb(232 220 200 / 0.4),
+      20px 40px 0 0 rgb(232 220 200 / 0.42);
+  }
+
+  .pxl-e {
+    background: rgb(232 220 200 / 0.42);
+    box-shadow:
+      30px 0px 0 0 rgb(232 220 200 / 0.28),
+      10px 10px 0 0 rgb(232 220 200 / 0.36),
+      20px 10px 0 0 rgb(232 220 200 / 0.22),
+      40px 10px 0 0 rgb(232 220 200 / 0.32),
+      20px 20px 0 0 rgb(232 220 200 / 0.4);
+  }
+
+  /* ==================================
+     PITA MUTED SAND
+     Dipakai di Tentang (marquee role) dan Kontak.
+  ================================== */
+  .ribbon {
+    background: var(--color-sand);
+    color: var(--color-deep);
+  }
+
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+
+  .ribbon:hover .marquee { animation-play-state: paused; }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  /* Pemisah: pixel oranye */
+  .dot-px {
+    display: block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: var(--color-tangerine);
+  }
+
+  /* ==================================
+     PIXEL ORANYE GLOW (di dalam card Keahlian)
+     Bentuk dan ukuran pixel sama dengan .pxl (6px, kisi 10px),
+     tapi oranye dengan glow berlapis seperti garis aktif di kanan.
+     --ex / --ey = seberapa jauh kluster melebar ke kanan / bawah dari
+     pixel pertamanya, supaya right-* dan bottom-* mengacu ke tepi kluster.
+  ================================== */
+  .pxg {
+    position: absolute;
+    z-index: 0;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    translate: calc(-1 * var(--ex, 0px)) 0;
+    filter:
+      drop-shadow(0 0 4px rgb(255 120 31 / .65))
+      drop-shadow(0 0 12px rgb(255 120 31 / .3));
+  }
+
+  .pxg[class*='bottom-'] {
+    translate: calc(-1 * var(--ex, 0px)) calc(-1 * var(--ey, 0px));
+  }
+
+  .pxg-a {
+    --ex: 40px;
+    --ey: 20px;
+    background: rgb(255 120 31 / 0.95);
+    box-shadow:
+      20px 0px 0 0 rgb(255 120 31 / 0.7),
+      10px 10px 0 0 rgb(255 120 31 / 0.85),
+      20px 10px 0 0 rgb(255 120 31 / 0.55),
+      40px 10px 0 0 rgb(255 120 31 / 0.78),
+      20px 20px 0 0 rgb(255 120 31 / 0.62);
+  }
+
+  .pxg-b {
+    --ex: 30px;
+    --ey: 20px;
+    background: rgb(255 120 31 / 0.95);
+    box-shadow:
+      30px 0px 0 0 rgb(255 120 31 / 0.7),
+      -10px 10px 0 0 rgb(255 120 31 / 0.85),
+      0px 10px 0 0 rgb(255 120 31 / 0.55),
+      20px 10px 0 0 rgb(255 120 31 / 0.78),
+      0px 20px 0 0 rgb(255 120 31 / 0.62),
+      20px 20px 0 0 rgb(255 120 31 / 0.95),
+      30px 20px 0 0 rgb(255 120 31 / 0.7);
+  }
+
+  .pxg-c {
+    --ex: 40px;
+    --ey: 20px;
+    background: rgb(255 120 31 / 0.95);
+    box-shadow:
+      30px 0px 0 0 rgb(255 120 31 / 0.7),
+      10px 10px 0 0 rgb(255 120 31 / 0.85),
+      20px 10px 0 0 rgb(255 120 31 / 0.55),
+      40px 10px 0 0 rgb(255 120 31 / 0.78),
+      20px 20px 0 0 rgb(255 120 31 / 0.62);
+  }
+
+  .pxg-d {
+    --ex: 30px;
+    --ey: 20px;
+    background: rgb(255 120 31 / 0.95);
+    box-shadow:
+      10px 0px 0 0 rgb(255 120 31 / 0.7),
+      30px 0px 0 0 rgb(255 120 31 / 0.85),
+      0px 10px 0 0 rgb(255 120 31 / 0.55),
+      20px 10px 0 0 rgb(255 120 31 / 0.78),
+      10px 20px 0 0 rgb(255 120 31 / 0.62),
+      30px 20px 0 0 rgb(255 120 31 / 0.95);
+  }
+
+  .pxg-e {
+    --ex: 50px;
+    --ey: 10px;
+    background: rgb(255 120 31 / 0.95);
+    box-shadow:
+      20px 0px 0 0 rgb(255 120 31 / 0.7),
+      40px 0px 0 0 rgb(255 120 31 / 0.85),
+      50px 0px 0 0 rgb(255 120 31 / 0.55),
+      10px 10px 0 0 rgb(255 120 31 / 0.78),
+      40px 10px 0 0 rgb(255 120 31 / 0.62);
+  }
+
+  .glow {
+    @apply absolute rounded-full;
+    width: 960px;
+    height: 960px;
+    filter: blur(40px);
+    background: radial-gradient(
+      closest-side,
+      rgb(255 120 31 / .6),
+      transparent
+    );
+  }
+
+  .section {
+    @apply relative z-10 px-6 py-24 sm:px-12 lg:px-24;
+  }
+
+  .alt {
+    background: rgb(13 38 52 / .6);
+  }
+
+  /* MENU NAVIGATION */
+  .menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-12px);
+    transition:
+      opacity .5s var(--ease-base),
+      transform .5s var(--ease-base),
+      visibility .5s;
+  }
+
+  .menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .menu li {
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity .5s var(--ease-base),
+      transform .5s var(--ease-base);
+  }
+
+  .menu.open li {
+    opacity: 1;
+    transform: none;
+    transition-delay: min(calc(var(--i) * 60ms), 400ms);
+  }
+
+  .navlink {
+    transition: background-color .3s, color .3s;
+  }
+
+  .navlink:hover {
+    background: rgb(232 220 200 / .14);
+  }
+
+  .navlink[aria-current='true'] {
+    background: rgb(232 220 200 / .2);
+  }
+
+  .navlink[aria-current='true']::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--color-tangerine);
+  }
+
+
+  /* ==================================
+     RIGHT SIDE PAGE INDICATOR
+  ================================== */
+
+  /* Wadah setiap indikator */
+  [data-dot] {
+    position: relative;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: height .5s var(--ease-base);
+  }
+
+  /* Wadah indikator aktif: memanjang saat aktif */
+  [data-dot][aria-current='true'] {
+    height: 60px;
+    isolation: isolate;
+  }
+
+  /* Bentuk jajar genjang */
+  [data-dot] .bar {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 14px;
+    height: 100%;
+    flex-shrink: 0;
+    /* Kemiringan pakai px tetap (bukan %), supaya sudut sama di bar pendek maupun panjang */
+    --slant: 5.4px;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+    background: rgb(232 220 200 / .42);
+    transition: background-color .35s ease;
+  }
+
+  /* ==================================
+     GLOW ORANYE BERLAPIS (NATURAL)
+     clip-path memotong shadow bawaan, jadi glow dibuat
+     dari 2 pseudo-element di luar bar:
+     ::before = cahaya ambient lebar & lembut
+     ::after  = cahaya dekat, mengikuti bentuk jajar genjang
+  ================================== */
+  [data-dot]::before,
+  [data-dot]::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .45s ease;
+  }
+
+  /* Ambient: sebaran cahaya halus di sekitar bar */
+  [data-dot]::before {
+    z-index: 0;
+    width: 56px;
+    height: 84px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      ellipse at center,
+      rgb(255 120 31 / .34) 0%,
+      rgb(255 120 31 / .16) 38%,
+      rgb(255 120 31 / .05) 68%,
+      transparent 100%
+    );
+    filter: blur(8px);
+  }
+
+  /* Cahaya dekat: tipis dan hangat, ikut miring seperti bar */
+  [data-dot]::after {
+    z-index: 0;
+    width: 14px;
+    height: 46px;
+    transform: translate(-50%, -50%) skewY(-21deg);
+    border-radius: 3px;
+    background: #ff781f;
+    filter: blur(7px);
+  }
+
+  [data-dot][aria-current='true']::before { opacity: 1; }
+  [data-dot][aria-current='true']::after { opacity: .6; }
+
+  /* Garis aktif */
+  [data-dot][aria-current='true'] .bar {
+    background: linear-gradient(180deg, #ff9a52 0%, #ff781f 45%, #f26a12 100%);
+  }
+
+  /* Hover di bar yang belum aktif: sedikit lebih terang */
+  [data-dot][aria-current='false']:hover .bar {
+    background: rgb(232 220 200 / .8);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-dot],
+    [data-dot] .bar,
+    [data-dot]::before,
+    [data-dot]::after { transition: none; }
+  }
+
+  /* TOOLTIP NAVIGATION */
+  .tip {
+    @apply pointer-events-none absolute right-10 whitespace-nowrap px-3 py-2 text-sm font-medium opacity-0 transition-opacity duration-300;
+    z-index: 2;
+  }
+
+  [data-dot]:hover .tip,
+  [data-dot]:focus-visible .tip {
+    opacity: 1;
+  }
+
+
+  /* MORE CONTENT */
+  .more {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .5s var(--ease-base);
+  }
+
+  .more.open {
+    grid-template-rows: 1fr;
+  }
+
+  .more > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+
+  /* SCROLL REVEAL */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity .7s var(--ease-base),
+      transform .7s var(--ease-base);
+  }
+
+  [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .word {
+    opacity: .3;
+  }
+}
+
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* HINT ANIMATION */
+/* Berkedip: naik pelan sampai terang, turun lebih cepat sampai hampir transparan */
+@keyframes hint {
+  0% {
+    opacity: .15;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  78%, 100% {
+    opacity: .15;
+  }
+}
+
+/* Panah pixel (pengganti karakter panah): arah kiri, dan arah atas dengan .pixel-arrow-up. 1 pixel = 2px */
+.pixel-arrow {
+  width: 18px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: currentColor;
+  filter: drop-shadow(0 0 5px rgb(255 255 255 / .35));
+}
+
+.pixel-arrow-up {
+  width: 14px;
+  height: 18px;
+}
+
+.hint {
+  animation: hint 2.4s ease-in-out infinite;
+}
+
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .hint { animation: none; }
+  .marquee { animation: none; }
+  .more { transition: none; }
+  .logo-img { transition: none; }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  .menu,
+  .menu li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .word {
+    opacity: 1;
+  }
+}
+/* Transisi Vue: pengganti x-transition.opacity milik Alpine */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+.fade-fast-enter-active,
+.fade-fast-leave-active {
+  transition: opacity 0.15s ease;
+}
+.fade-fast-enter-from,
+.fade-fast-leave-to {
+  opacity: 0;
+}

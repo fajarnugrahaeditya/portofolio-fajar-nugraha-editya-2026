@@ -1,0 +1,192 @@
+// Semua isi konten ada di sini. Teks tidak memakai tanda hubung.
+export const meta = {
+  title: 'Fajar Nugraha Editya | UI/UX Designer',
+  description: 'Portofolio Fajar Nugraha Editya, UI/UX designer: desain Figma, web Laravel, dan pengujian Black Box. Politeknik Negeri Padang.',
+};
+
+// id dipakai sebagai anchor (#id), label untuk tooltip bar kanan, short untuk menu navigasi
+export const sections = [
+  { id: 'beranda', label: 'Beranda', short: 'Beranda' },
+  { id: 'tentang', label: 'Tentang', short: 'Tentang' },
+  { id: 'keahlian', label: 'Keahlian', short: 'Keahlian' },
+  { id: 'daftar-proyek', label: 'Daftar Proyek', short: 'Proyek' },
+  { id: 'salsync', label: 'SalSync', short: 'SalSync' },
+  { id: 'remind-point', label: 'Remind Point', short: 'Remind' },
+  { id: 'litera', label: 'Litera Commerce', short: 'Litera' },
+  { id: 'qa', label: 'Quality Assurance', short: 'QA' },
+  { id: 'sertifikat', label: 'Sertifikat', short: 'Sertifikat' },
+  { id: 'kontak', label: 'Kontak', short: 'Kontak' },
+];
+
+export const hero = {
+  period: 'Portofolio 2024–2026',
+  eyebrow: 'UI/UX Designer · Frontend Developer · Quality Assurance',
+  line1: 'UI/UX designer yang memahami',
+  line2: 'kode dan pengujian.',
+  sub: 'Mahasiswa D3 Manajemen Informatika di Politeknik Negeri Padang. Saya merancang di Figma, membangun dengan Laravel dan Tailwind, lalu menguji hasilnya dengan Black Box Testing.',
+  cta: 'Lihat tiga proyek saya',
+};
+
+export const about = {
+  name: 'Fajar Nugraha Editya',
+  text: 'Saya mahasiswa D3 Manajemen Informatika di Politeknik Negeri Padang. Minat saya ada di UI/UX design, pengembangan aplikasi web, dan Software Quality Assurance. Di proyek kelompok SalSync, saya memegang sekitar 80% desain UI/UX, ikut membangun fitur kasir, dan menguji fitur rekan satu tim.',
+  photo: 'fotoporto1.webp',
+  interests: ['UI/UX Design', 'Frontend Development', 'Quality Assurance'],
+};
+
+export const roles = ['UI/UX Design', 'Frontend Development', 'Quality Assurance'];
+
+export const tagline = 'Tidak ada versi pertama yang sempurna. Saya merancang, membangun, menguji, lalu melakukan testing, fixing, dan improvement untuk menghasilkan interface yang lebih baik, functionality yang optimal, dan user experience yang lebih nyaman.';
+
+// Urutan objek ini menentukan urutan kartu di halaman. Kartu terakhir (Soft skills) ada di tengah kolom kanan.
+export const skills = {
+  'UI/UX Design': ['Figma', 'User Interface Design', 'Prototyping', 'Interface Layout Design'],
+  'Web Development': ['Laravel', 'PHP', 'Vue.js', 'Tailwind CSS'],
+  'Quality Assurance': ['Manual Testing', 'Functional Testing', 'Black Box Testing', 'Test Case Design'],
+  'Database dan tools': ['MariaDB / MySQL', 'Git dan GitHub', 'Postman'],
+  'Soft skills': ['Problem Solving', 'Analytical Thinking', 'Teamwork', 'Communication', 'Attention to Detail'],
+};
+
+// Ornamen pixel oranye glow di sisi kanan tiap kartu keahlian: [kelas bentuk, kelas posisi], 2 spot per kartu
+export const skillGlows = [
+  [['pxg-a', 'right-6 top-6'], ['pxg-c', 'right-10 top-[54%]']],
+  [['pxg-b', 'right-8 top-[38%]'], ['pxg-e', 'right-6 bottom-6']],
+  [['pxg-d', 'right-10 top-8'], ['pxg-a', 'right-6 bottom-7']],
+  [['pxg-e', 'right-8 top-[32%]'], ['pxg-b', 'right-10 bottom-8']],
+  [['pxg-c', 'right-10 top-[42%]'], ['pxg-d', 'right-6 bottom-8']],
+];
+
+export const overview = {
+  intro: 'Tiga proyek dengan cakupan kerja yang berbeda. Gulir ke bawah untuk detail tiap proyek.',
+  items: [
+    {
+      id: 'salsync', kind: 'Proyek web', title: 'SalSync',
+      type: 'Sistem informasi POS dan inventory management',
+      summary: 'Aplikasi web ERP & Point of Sale (POS) terintegrasi untuk pengelolaan kasir, stok barang jadi, produksi harian, penjualan marketplace, pembelian bahan baku, penggajian karyawan, dan laporan arus kas dalam satu platform.',
+      scope: ['Desain UI/UX', 'Coding web', 'Black Box Testing'],
+      tech: 'Mencakup perancangan dan implementasi. Di sisi desain: layout tiap halaman, prototype interaktif, dan user flow di Figma, dengan tampilan responsif untuk layar tablet. Di sisi coding: implementasi fitur dengan Laravel, Inertia.js, Vue.js, dan Tailwind CSS di atas MariaDB, meliputi halaman POS, pencarian produk, state keranjang, kalkulasi tagihan, riwayat transaksi, dan cetak nota. Saya juga menyusun test case Black Box untuk fitur rekan satu tim.',
+    },
+    {
+      id: 'remind-point', kind: 'Proyek desain aplikasi mobile', title: 'Remind Point',
+      type: 'Prototype aplikasi reminder dengan interval pengulangan',
+      summary: 'Aplikasi reminder untuk aktivitas rutin seperti servis kendaraan atau pemeriksaan kesehatan. Pengguna mengatur interval pengulangan, lalu aplikasi menampilkan jadwal berikutnya.',
+      scope: ['Desain UI/UX', 'Prototype interaktif'],
+      tech: 'Cakupannya desain tanpa coding. Saya merancang empat layar di Figma dengan fokus pada kemudahan pengguna. Padding, gap, dan ukuran komponen memakai kelipatan 4 dan 8, dan radius mengikuti aturan nested radius: radius luar dikurangi padding menghasilkan radius lapisan dalam. Elemen berulang saya susun sebagai component variants, lalu saya rangkai menjadi prototype. Setiap layar punya tampilan Light dan Dark yang mudah diganti.',
+    },
+    {
+      id: 'litera', kind: 'Proyek web', title: 'Litera Commerce',
+      type: 'Marketplace buku digital dan penerbitan mandiri',
+      summary: 'Platform tempat penulis indie menerbitkan dan menjual bukunya sendiri. Admin meninjau buku berbayar sebelum tayang, lalu pembaca membayar lewat Midtrans.',
+      scope: ['Desain UI', 'Coding web', 'Integrasi pembayaran'],
+      tech: 'Mencakup desain dan coding. Di sisi desain: antarmuka bergaya glassmorphism dengan header, card, dan navbar yang konsisten di semua peran, responsif di HP dan desktop, dengan menu yang menyesuaikan peran. Di sisi coding: Laravel 13, MariaDB, dan Tailwind CSS dengan tiga peran (pembaca, penulis, admin) berikut dashboard masing masing, integrasi Midtrans Snap (sandbox) untuk token pembayaran dan pengecekan status, akses Pustaka otomatis setelah lunas, serta pencatatan royalti 90% penulis per transaksi.',
+    },
+  ],
+};
+
+// Detail proyek. orientation 'portrait' = foto layar HP (3 kolom). galleries = beberapa kelompok foto berjudul.
+export const projects = {
+  salsync: {
+    eyebrow: 'Proyek kelompok · Mitra: Kripik Balado Salsabila',
+    title: 'SalSync',
+    status: 'On progress 70%, deployment planned, team project',
+    summary: 'Aplikasi web ERP & Point of Sale (POS) terintegrasi untuk pengelolaan kasir, stok barang jadi, produksi harian, penjualan marketplace, pembelian bahan baku, penggajian karyawan, dan laporan arus kas, dengan POS dan manajemen inventaris dalam satu platform. Desain responsif untuk layar tablet dan perangkat menengah.',
+    points: [
+      'Desain UI/UX: sekitar 80% kontribusi, dengan prototype interaktif dan alur navigasi di Figma',
+      'Halaman POS, pencarian produk, dan keranjang belanja',
+      'Kalkulasi tagihan, riwayat transaksi, dan cetak nota',
+      'Test case Black Box untuk fitur rekan satu tim',
+    ],
+    stack: ['Laravel', 'PHP', 'Vue.js', 'Inertia.js', 'MariaDB', 'Tailwind CSS'],
+    links: [['Figma', 'https://www.figma.com/design/1jW4Uc0VHQx0Wto7oBWRnk/SalSync'], ['GitHub', 'https://github.com/RegaCode4/mi3a-k01-salsync']],
+    galleries: [
+      ['Dokumentasi Figma', ['figmabalado1.webp', 'figmabalado2.webp', 'figmabalado3.webp', 'figmabalado4.webp']],
+      ['Dokumentasi Web', ['balado1.webp', 'balado2.webp', 'balado3.webp', 'balado4.webp', 'balado5.webp', 'balado6.webp']],
+    ],
+  },
+  'remind-point': {
+    eyebrow: 'Proyek desain UI/UX',
+    title: 'Remind Point',
+    orientation: 'portrait',
+    status: 'Prototype Figma',
+    summary: 'Aplikasi reminder untuk aktivitas rutin yang berulang, misalnya servis kendaraan setiap enam bulan. Pengguna mengelompokkan aktivitas per kategori, mencatat tanggal terakhir dan interval pengulangan, lalu melihat jadwal berikutnya dan status tiap reminder dari layar Home. Saya merancang dengan fokus pada user experience dan interface, dengan tujuan aplikasi mudah dipakai. Alur dibuat pendek, informasi penting langsung terlihat di layar Home, dan komponen tampil konsisten di semua layar, jadi pengguna tidak perlu mempelajari ulang tiap halaman.',
+    points: [
+      'Empat layar utama (Home, Calendar, Add Reminder, Profile) dengan navigasi bawah yang tetap, sehingga pengguna menjangkau tiap fitur utama dengan satu ketukan',
+      'Padding, gap, dan ukuran komponen memakai kelipatan 4 dan 8, dan radius mengikuti aturan nested radius: radius luar dikurangi padding menghasilkan radius lapisan dalam',
+      'Component dengan variants dan properties untuk card reminder dan card kategori',
+      'Prototype interaktif, termasuk scroll horizontal pada daftar kategori',
+      'Tampilan Light dan Dark untuk keempat layar, mudah diganti',
+    ],
+    stack: ['Figma', 'Prototyping'],
+    links: [['Figma', 'https://www.figma.com/design/OQPTwmqydafjJ9CMrQkWLv/Fajar-Nugraha-Editya']],
+    images: ['figmaremind1.webp', 'figmaremind2.webp', 'figmaremind3.webp', 'figmaremind4.webp', 'figmaremind5.webp', 'figmaremind6.webp'],
+  },
+  litera: {
+    eyebrow: 'Proyek web',
+    title: 'Litera Commerce',
+    status: 'Midtrans sandbox payment, deployment planned',
+    summary: 'Platform web untuk penulis indie yang ingin menerbitkan dan menjual karyanya sendiri tanpa lewat penerbit besar, sekaligus tempat pembaca menemukan dan membeli buku digital. Penulis mengunggah buku dan menentukan harga, admin meninjau buku berbayar sebelum tayang, lalu pembaca membayar lewat Midtrans.',
+    points: [
+      'Tiga peran: pembaca, penulis, dan admin, masing masing dengan dashboard sendiri',
+      'Pembayaran Midtrans Snap, buku masuk Pustaka Saya otomatis setelah lunas',
+      'Royalti 90% penulis tercatat per transaksi',
+      'UI glassmorphism, responsif di HP dan desktop, menu menyesuaikan peran',
+    ],
+    stack: ['Laravel 13', 'MariaDB', 'Tailwind CSS', 'Midtrans Snap'],
+    links: [['GitHub', 'https://github.com/fajarnugrahaeditya/marketplace_buku']],
+    images: ['litera1.webp', 'litera2.webp', 'litera3.webp', 'litera4.webp', 'litera5.webp', 'litera6.webp'],
+  },
+};
+
+export const qa = {
+  intro: 'Pengujian Black Box dengan equivalence partitioning dan boundary value analysis, dilakukan oleh anggota lain, bukan penulis kodenya.',
+  items: [
+    {
+      code: 'US1005', title: 'Penyesuaian stok manual dan log inventaris', date: '21 Oktober 2026',
+      scope: 'Validasi alasan kosong, nilai negatif, nilai batas maksimum, dan pembatalan',
+      images: ['qa-us1005-1.webp', 'qa-us1005-2.webp', 'qa-us1005-3.webp'],
+      desc: 'Pengujian fungsional terhadap fitur penyesuaian stok manual menggunakan metode Black Box Testing untuk memastikan perubahan jumlah stok, pencatatan riwayat koreksi, dan validasi input berjalan sesuai kebutuhan sistem.',
+      list: ['Menguji tampilan daftar persediaan produk', 'Memastikan perubahan stok dan pencatatan log inventaris berjalan sesuai input', 'Menguji validasi alasan koreksi yang kosong', 'Menguji input nilai negatif dan hasil stok di bawah nol', 'Menguji nilai batas maksimum penyesuaian stok', 'Menguji fungsi pembatalan penyesuaian stok'],
+    },
+    {
+      code: 'US2001', title: 'Pencatatan hasil produksi harian', date: '12 November 2026',
+      scope: 'Produk tidak aktif, input kosong, nilai nol, nilai negatif, dan pencarian tabel',
+      images: ['qa-us2001-1.webp', 'qa-us2001-2.webp', 'qa-us2001-3.webp'],
+      desc: 'Pengujian fungsional terhadap fitur pencatatan hasil produksi harian menggunakan metode Black Box Testing untuk memastikan proses input produksi, penambahan stok otomatis, dan pencatatan riwayat produksi berjalan sesuai kebutuhan sistem.',
+      list: ['Menguji input hasil produksi berdasarkan varian dan jumlah kemasan', 'Memastikan stok produk bertambah otomatis dan riwayat produksi tercatat', 'Menguji validasi produk tidak aktif, input kosong, nilai nol, dan nilai negatif', 'Menguji fungsi pencarian pada tabel produk'],
+    },
+  ],
+};
+
+// label dan list boleh null / kosong kalau tidak ada daftar kompetensi
+export const certs = [
+  {
+    name: 'Junior Graphic Designer',
+    desc: 'Vocational School Graduate Academy, Digital Talent Scholarship 2025, 24 jam',
+    img: 'sertifikat1.webp',
+    long: 'Pelatihan desain grafis yang diselenggarakan oleh BBLSDM Komdigi Medan pada 5 sampai 16 Juli 2025 selama 24 jam pelatihan.',
+    label: 'Kompetensi yang dipelajari',
+    list: ['Prinsip dasar desain dan komunikasi', 'Penyusunan design brief', 'Pengoperasian perangkat lunak desain', 'Pembuatan karya desain'],
+  },
+  {
+    name: 'AWS Academy Cloud Foundations',
+    desc: 'Diterbitkan 7 Januari 2026, 20 jam',
+    img: 'sertifikat2.webp',
+    long: 'Pelatihan dasar cloud computing yang memberikan pemahaman mengenai konsep, layanan, dan fundamental teknologi cloud melalui program AWS Academy.',
+    label: null,
+    list: [],
+  },
+  {
+    name: 'Huawei AI for Everyone',
+    desc: 'Digital Talent Academy, diterbitkan 14 November 2026, 3 jam',
+    img: 'sertifikat3.webp',
+    long: 'Pelatihan pengenalan dasar Artificial Intelligence (AI) yang diselenggarakan oleh Komdigi bekerja sama dengan Huawei selama 3 jam pelatihan.',
+    label: 'Materi yang dipelajari',
+    list: ['Fundamental dan sejarah Artificial Intelligence', 'Pendekatan dan konsep dasar AI', 'Perbedaan Strong AI dan Weak AI', 'Perkembangan teknologi dan penerapan AI', 'Pemanfaatan AI dalam kehidupan sehari hari'],
+  },
+];
+
+export const contact = {
+  email: 'fajarnugrahae@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/fajar-nugraha-editya-72b43044b',
+  github: 'https://github.com/fajarnugrahaeditya',
+};

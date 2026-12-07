@@ -1,0 +1,51 @@
+<script setup>
+import { computed } from 'vue';
+
+// index = urutan proyek (mulai 0). Proyek urutan genap (index ganjil) memakai latar "alt".
+const props = defineProps({
+  id: { type: String, required: true },
+  project: { type: Object, required: true },
+  index: { type: Number, required: true },
+});
+
+const even = computed(() => props.index % 2 === 1);
+const portrait = computed(() => props.project.orientation === 'portrait');
+const galleries = computed(() => props.project.galleries ?? [[null, props.project.images]]);
+</script>
+
+<template>
+  <section :id="id" data-section class="section" :class="{ alt: even }">
+    <i class="pxl top-10 hidden sm:block" :class="even ? 'pxl-d left-[2%]' : 'pxl-a right-[7%]'" aria-hidden="true"></i>
+    <div class="grid items-start gap-12 lg:grid-cols-2" data-reveal>
+      <div>
+        <p class="caption-3 uppercase tracking-widest text-tangerine">{{ project.eyebrow }}</p>
+        <h2 class="heading-2 mt-3 max-w-2xl">{{ project.title }}</h2>
+        <p class="title-4 mt-3 text-ice/70">{{ project.status }}</p>
+        <p class="body-3 mt-8 text-ice/80">{{ project.summary }}</p>
+        <ul class="body-6 mt-6 flex list-disc flex-col gap-2 pl-6 text-ice/80"><li v-for="t in project.points" :key="t">{{ t }}</li></ul>
+        <div class="mt-6 w-fit max-w-full bg-deep/70 px-5 py-4">
+          <p class="caption-3 uppercase tracking-widest text-ice/60">Teknologi dan tools</p>
+          <ul class="body-5 mt-3 flex flex-wrap gap-x-6 gap-y-2 text-ice">
+            <li v-for="t in project.stack" :key="t" class="flex items-center gap-2"><span class="size-1.5 shrink-0 bg-tangerine" aria-hidden="true"></span>{{ t }}</li>
+          </ul>
+        </div>
+        <div v-if="project.links?.length" class="mt-6 flex gap-3">
+          <a v-for="[label, url] in project.links" :key="label" :href="url" target="_blank" rel="noopener" class="glass title-4 px-4 py-2">{{ label }}</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-8">
+        <div v-for="([gTitle, gImages], g) in galleries" :key="g">
+          <p v-if="gTitle" class="title-4 mb-3 text-ice/70">{{ gTitle }}</p>
+          <div class="grid gap-3" :class="portrait ? 'grid-cols-3' : 'grid-cols-2'">
+            <template v-for="(img, k) in gImages" :key="img">
+              <div v-if="portrait" class="glass p-2">
+                <img :src="'/images/' + img" :alt="`${project.title}, ${gTitle ? gTitle + ', ' : ''}tampilan ${k + 1}`" loading="lazy" data-zoom :data-zoom-group="`proyek-${id}-${g}`" tabindex="0" role="button" aria-haspopup="dialog" class="cursor-zoom-in block h-auto w-full">
+              </div>
+              <img v-else :src="'/images/' + img" :alt="`${project.title}, ${gTitle ? gTitle + ', ' : ''}tampilan ${k + 1}`" loading="lazy" data-zoom :data-zoom-group="`proyek-${id}-${g}`" tabindex="0" role="button" aria-haspopup="dialog" class="cursor-zoom-in glass aspect-video w-full object-cover">
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
