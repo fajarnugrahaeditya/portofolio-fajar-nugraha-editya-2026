@@ -64,7 +64,7 @@ export const overview = {
       type: 'Sistem informasi POS dan inventory management',
       summary: 'Aplikasi web ERP & Point of Sale (POS) terintegrasi untuk pengelolaan kasir, stok barang jadi, produksi harian, penjualan marketplace, pembelian bahan baku, penggajian karyawan, dan laporan arus kas dalam satu platform.',
       scope: ['Desain UI/UX', 'Coding web', 'Black Box Testing'],
-      tech: 'Mencakup perancangan dan implementasi. Di sisi desain: layout tiap halaman, prototype interaktif, dan user flow di Figma, dengan tampilan responsif untuk layar tablet. Di sisi coding: implementasi fitur dengan Laravel, Inertia.js, Vue.js, dan Tailwind CSS di atas MariaDB, meliputi halaman POS, pencarian produk, state keranjang, kalkulasi tagihan, riwayat transaksi, dan cetak nota. Saya juga menyusun test case Black Box untuk fitur rekan satu tim.',
+      tech: 'Peran saya: ikut menyusun 28 user story dari wawancara dengan pemilik toko, mengerjakan sekitar 80% desain UI/UX di Figma, dan ikut mengimplementasikan fitur POS di sisi frontend dan backend: state keranjang dan kalkulasi tagihan di Vue 3, riwayat transaksi dengan filter tanggal dan pagination, cetak nota, pencatatan biaya operasional, serta penyimpanan dan validasi pilihan bank transfer. Saya juga menyusun test case Black Box untuk fitur rekan tim.',
     },
     {
       id: 'remind-point', kind: 'Proyek desain aplikasi mobile', title: 'Remind Point',
@@ -84,31 +84,60 @@ export const overview = {
 };
 
 // Detail proyek. orientation 'portrait' = foto layar HP (3 kolom). galleries = beberapa kelompok foto berjudul.
+// pointsTitle = judul untuk daftar points (kosongkan kalau tidak mau ada judul).
 export const projects = {
   salsync: {
     eyebrow: 'Proyek kelompok · Mitra: Kripik Balado Salsabila',
     title: 'SalSync',
     status: 'On progress 70%, deployment planned, team project',
-    summary: 'Aplikasi web ERP & Point of Sale (POS) terintegrasi untuk pengelolaan kasir, stok barang jadi, produksi harian, penjualan marketplace, pembelian bahan baku, penggajian karyawan, dan laporan arus kas, dengan POS dan manajemen inventaris dalam satu platform. Desain responsif untuk layar tablet dan perangkat menengah.',
+
+    summary: 'Aplikasi web ERP & Point of Sale (POS) terintegrasi untuk pengelolaan kasir, stok barang jadi, produksi harian, penjualan marketplace, pembelian bahan baku, penggajian karyawan, dan laporan arus kas, dengan POS dan manajemen inventaris dalam satu platform. Desain responsif untuk layar tablet dan perangkat menengah.\n\nSebelum SalSync, toko mencatat transaksi kasir, pesanan Shopee dan TikTok Shop, pembelian bahan baku, gaji karyawan, dan biaya operasional di tempat yang berbeda. Pemilik harus menggabungkan catatan itu dengan tangan untuk membuat rekap keuangan, dan stok barang jadi tidak berkurang otomatis setiap ada penjualan. SalSync memindahkan semuanya ke satu aplikasi web. Kasir melayani pembeli lewat tablet di meja kasir. Pemilik memantau stok, memproses resi penjualan online, mencatat pengeluaran, dan mengunduh laporan dari browser.',
+
+    pointsTitle: 'Cakupan Sistem',
     points: [
-      'Desain UI/UX: sekitar 80% kontribusi, dengan prototype interaktif dan alur navigasi di Figma',
-      'Halaman POS, pencarian produk, dan keranjang belanja',
-      'Kalkulasi tagihan, riwayat transaksi, dan cetak nota',
-      'Test case Black Box untuk fitur rekan satu tim',
+      'Akun dan hak akses: login username dan password dengan peran Owner dan Kasir, akses dibatasi di sisi server (Kasir yang membuka halaman Owner mendapat 403).',
+      'Master produk: foto, kategori, batas stok minimum, dan tiga harga per produk (offline, Shopee, TikTok Shop).',
+      'Stok dan produksi: catatan produksi harian, stock opname dengan selisih otomatis, dan riwayat mutasi stok.',
+      'POS kasir: antarmuka tablet, pencarian produk, validasi stok, invoice unik, cetak nota, dan void transaksi dengan password Owner.',
+      'Penjualan online: unggah resi PDF Shopee atau TikTok Shop, ekstraksi data pesanan, pencegahan duplikat, dan pemetaan produk marketplace ke produk lokal.',
+      'Bahan baku dan pemasok: pembelian tercatat otomatis sebagai kas keluar.',
+      'Karyawan dan payroll: gaji bulanan dengan konfirmasi ganda untuk mencegah pembayaran ganda.',
+      'Biaya operasional, dashboard, dan laporan: grafik arus kas, peringatan stok minimum, serta laporan penjualan, stok, dan laba rugi dengan ekspor PDF dan Excel.',
     ],
+
+    teamProcess: 'Sebagian modul telah berjalan dan sisanya dikembangkan pada sprint berikutnya.\n\nTim bekerja dalam empat sprint menggunakan backlog di GitHub Projects (issue berlabel Backend, Frontend, dan Database). Setiap fitur melalui review oleh rekan satu tim, sedangkan hasil pekerjaan setiap sprint dipresentasikan dan ditinjau bersama mitra, yaitu pemilik toko.',
+
+    contributions: [
+      'Analisis kebutuhan: wawancara mitra, penyusunan 28 user story beserta acceptance criteria di GitHub Projects, dan tindak lanjut masukan saat sprint review.',
+      'Desain UI/UX: sekitar 80% kontribusi desain di Figma, mencakup layout, user flow, prototype interaktif, dan tampilan responsif tablet.',
+      'Development (Frontend & Backend):',
+      'US1006 – POS: katalog, pencarian, keranjang, validasi kuantitas, dan kalkulasi tagihan dengan Vue 3.',
+      'US2002 – Transaksi: riwayat, filter tanggal, pagination, detail transaksi, serta cetak dan cetak ulang nota.',
+      'US2009 – Biaya operasional: halaman, form, integrasi backend, penyimpanan data, dan normalisasi nominal rupiah.',
+      'US3006 – Pembayaran transfer: penyimpanan dan validasi bank pengirim serta tampilannya pada detail transaksi dan nota. Koneksi printer Bluetooth masih tahap persiapan.',
+      'Pengujian dan perancangan: test case Black Box untuk fitur rekan tim (equivalence partitioning dan boundary value analysis), ERD, dan Use Case Diagram.',
+    ],
+
     stack: ['Laravel', 'PHP', 'Vue.js', 'Inertia.js', 'MariaDB', 'Tailwind CSS'],
-    links: [['Figma', 'https://www.figma.com/design/1jW4Uc0VHQx0Wto7oBWRnk/SalSync'], ['GitHub', 'https://github.com/RegaCode4/mi3a-k01-salsync']],
+
+    links: [
+      ['Figma', 'https://www.figma.com/design/1jW4Uc0VHQx0Wto7oBWRnk/SalSync'],
+      ['GitHub', 'https://github.com/RegaCode4/mi3a-k01-salsync']
+    ],
+
     galleries: [
       ['Dokumentasi Figma', ['figmabalado1.webp', 'figmabalado2.webp', 'figmabalado3.webp', 'figmabalado4.webp']],
       ['Dokumentasi Web', ['balado1.webp', 'balado2.webp', 'balado3.webp', 'balado4.webp', 'balado5.webp', 'balado6.webp']],
     ],
   },
+
   'remind-point': {
     eyebrow: 'Proyek desain UI/UX',
     title: 'Remind Point',
     orientation: 'portrait',
     status: 'Prototype Figma',
     summary: 'Aplikasi reminder untuk aktivitas rutin yang berulang, misalnya servis kendaraan setiap enam bulan. Pengguna mengelompokkan aktivitas per kategori, mencatat tanggal terakhir dan interval pengulangan, lalu melihat jadwal berikutnya dan status tiap reminder dari layar Home. Saya merancang dengan fokus pada user experience dan interface, dengan tujuan aplikasi mudah dipakai. Alur dibuat pendek, informasi penting langsung terlihat di layar Home, dan komponen tampil konsisten di semua layar, jadi pengguna tidak perlu mempelajari ulang tiap halaman.',
+    pointsTitle: 'Cakupan Desain',
     points: [
       'Empat layar utama (Home, Calendar, Add Reminder, Profile) dengan navigasi bawah yang tetap, sehingga pengguna menjangkau tiap fitur utama dengan satu ketukan',
       'Padding, gap, dan ukuran komponen memakai kelipatan 4 dan 8, dan radius mengikuti aturan nested radius: radius luar dikurangi padding menghasilkan radius lapisan dalam',
@@ -120,11 +149,13 @@ export const projects = {
     links: [['Figma', 'https://www.figma.com/design/OQPTwmqydafjJ9CMrQkWLv/Fajar-Nugraha-Editya']],
     images: ['figmaremind1.webp', 'figmaremind2.webp', 'figmaremind3.webp', 'figmaremind4.webp', 'figmaremind5.webp', 'figmaremind6.webp'],
   },
+
   litera: {
     eyebrow: 'Proyek web',
     title: 'Litera Commerce',
     status: 'Midtrans sandbox payment, deployment planned',
     summary: 'Platform web untuk penulis indie yang ingin menerbitkan dan menjual karyanya sendiri tanpa lewat penerbit besar, sekaligus tempat pembaca menemukan dan membeli buku digital. Penulis mengunggah buku dan menentukan harga, admin meninjau buku berbayar sebelum tayang, lalu pembaca membayar lewat Midtrans.',
+    pointsTitle: 'Cakupan Sistem',
     points: [
       'Tiga peran: pembaca, penulis, dan admin, masing masing dengan dashboard sendiri',
       'Pembayaran Midtrans Snap, buku masuk Pustaka Saya otomatis setelah lunas',
