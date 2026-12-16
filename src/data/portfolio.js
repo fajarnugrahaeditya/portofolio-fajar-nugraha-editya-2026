@@ -63,7 +63,7 @@ export const overview = {
       id: 'salsync', kind: 'Proyek web', title: 'SalSync',
       type: 'Sistem informasi POS dan inventory management',
       summary: 'Aplikasi web ERP & Point of Sale (POS) terintegrasi untuk pengelolaan kasir, stok barang jadi, produksi harian, penjualan marketplace, pembelian bahan baku, penggajian karyawan, dan laporan arus kas dalam satu platform.',
-      scope: ['Desain UI/UX', 'Coding web', 'Black Box Testing'],
+      scope: ['Desain UI/UX', 'Coding web', 'Perancangan database', 'Black Box Testing'],
       tech: 'Peran saya: ikut menyusun 28 user story dari wawancara dengan pemilik toko, mengerjakan sekitar 80% desain UI/UX di Figma, dan ikut mengimplementasikan fitur POS di sisi frontend dan backend: state keranjang dan kalkulasi tagihan di Vue 3, riwayat transaksi dengan filter tanggal dan pagination, cetak nota, pencatatan biaya operasional, serta penyimpanan dan validasi pilihan bank transfer. Saya juga menyusun test case Black Box untuk fitur rekan tim.',
     },
     {
