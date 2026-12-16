@@ -76,15 +76,16 @@ export const overview = {
     {
       id: 'litera', kind: 'Proyek web', title: 'Litera Commerce',
       type: 'Marketplace buku digital dan penerbitan mandiri',
-      summary: 'Platform tempat penulis indie menerbitkan dan menjual bukunya sendiri. Admin meninjau buku berbayar sebelum tayang, lalu pembaca membayar lewat Midtrans.',
-      scope: ['Desain UI', 'Coding web', 'Integrasi pembayaran'],
-      tech: 'Mencakup desain dan coding. Di sisi desain: antarmuka bergaya glassmorphism dengan header, card, dan navbar yang konsisten di semua peran, responsif di HP dan desktop, dengan menu yang menyesuaikan peran. Di sisi coding: Laravel 13, MariaDB, dan Tailwind CSS dengan tiga peran (pembaca, penulis, admin) berikut dashboard masing masing, integrasi Midtrans Snap (sandbox) untuk token pembayaran dan pengecekan status, akses Pustaka otomatis setelah lunas, serta pencatatan royalti 90% penulis per transaksi.',
+      summary: 'Platform tempat penulis indie menerbitkan dan menjual bukunya sendiri, dan tempat pembaca membeli, mengunduh, serta mengulas buku digital. Buku bisa gratis atau berbayar. Admin meninjau buku berbayar sebelum tayang, dan pembayaran berjalan lewat Midtrans. Setelah lunas, buku masuk Pustaka Saya dan royalti penulis tercatat.',
+      scope: ['Desain UI', 'Coding web', 'Integrasi pembayaran', 'Perancangan database'],
+      tech: 'Mencakup desain, coding, dan perancangan sistem. Di sisi desain: antarmuka glassmorphism dengan header, card, dan navbar yang sama di semua peran, responsif di HP dan desktop, dengan menu yang menyesuaikan peran. Di sisi coding: Laravel 13, MariaDB, Tailwind CSS, dan Alpine.js dengan tiga peran (pembaca, penulis, admin) berikut dashboard masing masing. Pembayaran memakai Midtrans Snap (sandbox) dengan webhook yang memverifikasi signature dan mengabaikan notifikasi ganda. Royalti 90% penulis tercatat per transaksi dan tampil di halaman pendapatan penulis. Pembaca yang memiliki buku bisa memberi rating dan ulasan. Rancangan basis datanya berupa ERD 18 tabel, dilengkapi Use Case Diagram dan Process Flow.',
     },
   ],
 };
 
 // Detail proyek. orientation 'portrait' = foto layar HP (3 kolom). galleries = beberapa kelompok foto berjudul.
 // pointsTitle = judul untuk daftar points (kosongkan kalau tidak mau ada judul).
+// flow = daftar langkah berurutan (opsional), judulnya lewat flowTitle.
 export const projects = {
   salsync: {
     eyebrow: 'Proyek kelompok · Mitra: Kripik Balado Salsabila',
@@ -153,16 +154,41 @@ export const projects = {
   litera: {
     eyebrow: 'Proyek web',
     title: 'Litera Commerce',
-    status: 'Midtrans sandbox payment, deployment planned',
-    summary: 'Platform web untuk penulis indie yang ingin menerbitkan dan menjual karyanya sendiri tanpa lewat penerbit besar, sekaligus tempat pembaca menemukan dan membeli buku digital. Penulis mengunggah buku dan menentukan harga, admin meninjau buku berbayar sebelum tayang, lalu pembaca membayar lewat Midtrans.',
+    status: 'On progress, Midtrans sandbox payment, deployment planned',
+    summary: 'Platform web untuk penulis indie yang ingin menerbitkan dan menjual karyanya sendiri tanpa lewat penerbit besar, sekaligus tempat pembaca menemukan, membeli, dan mengunduh buku digital. Buku bisa gratis atau berbayar. Admin meninjau buku berbayar sebelum tayang, dan pembayaran berjalan lewat Midtrans.\n\nSetelah pembayaran lunas, buku masuk Pustaka Saya dan royalti penulis tercatat. Pembaca yang memiliki buku bisa memberi rating dan ulasan, sedangkan penulis memantau penjualan dan saldonya dari dashboard.',
+
     pointsTitle: 'Cakupan Sistem',
     points: [
-      'Tiga peran: pembaca, penulis, dan admin, masing masing dengan dashboard sendiri',
-      'Pembayaran Midtrans Snap, buku masuk Pustaka Saya otomatis setelah lunas',
-      'Royalti 90% penulis tercatat per transaksi',
-      'UI glassmorphism, responsif di HP dan desktop, menu menyesuaikan peran',
+      'Tiga peran, yaitu pembaca, penulis, dan admin, masing masing dengan dashboard dan menu sendiri.',
+      'Katalog dengan pencarian judul atau penulis, filter kategori, jenis, dan rentang harga, pengurutan terbaru, termurah, dan termahal, serta pratinjau PDF untuk pengguna yang login.',
+      'Penulis mengunggah buku beserta cover, sinopsis, kategori, keterangan lisensi, dan file pratinjau, lalu mengelola status bukunya dari dashboard.',
+      'Admin meninjau buku berbayar sebelum terbit, dan bisa menurunkan (takedown) atau memulihkan buku yang bermasalah.',
+      'Buku gratis langsung diambil ke Pustaka Saya. Buku berbayar masuk keranjang, lalu checkout menjadi pesanan yang kedaluwarsa otomatis setelah 24 jam.',
+      'Pembayaran lewat Midtrans Snap (sandbox). Webhook memverifikasi signature dan nominal, mengabaikan notifikasi ganda, dan tombol cek status tersedia sebagai cadangan.',
+      'Pustaka Saya dengan unduhan yang dijaga: file buku disimpan di penyimpanan privat dan hanya pemiliknya yang bisa mengunduh.',
+      'Royalti 90% untuk penulis dan 10% untuk platform, tercatat per transaksi dengan persentase yang berlaku saat itu. Halaman pendapatan menampilkan saldo, pendapatan bulan ini, penjualan per buku, dan riwayat penjualan.',
+      'Rating bintang 1 sampai 5 dan ulasan dari pemilik buku (satu ulasan per buku), rata rata bintang di katalog, serta profil penulis dengan fitur ikuti.',
     ],
-    stack: ['Laravel 13', 'MariaDB', 'Tailwind CSS', 'Midtrans Snap'],
+
+    flowTitle: 'Alur Transaksi',
+    flow: [
+      'Penulis mengunggah buku dan menentukan harga.',
+      'Admin meninjau buku berbayar, lalu menerbitkan atau menolaknya.',
+      'Pembaca memasukkan buku ke keranjang dan checkout, lalu sistem membuat pesanan.',
+      'Pembaca membayar lewat Midtrans Snap.',
+      'Midtrans mengirim notifikasi ke webhook, sistem memverifikasinya dan menandai pesanan lunas.',
+      'Buku masuk Pustaka Saya dan royalti penulis tercatat.',
+    ],
+
+    contributions: [
+      'Perancangan sistem: ERD 18 tabel, Use Case Diagram, dan Process Flow.',
+      'Desain UI: antarmuka glassmorphism dengan header, card, dan navbar yang sama di semua peran, responsif di HP dan desktop.',
+      'Pengembangan frontend dan backend dengan Laravel 13, Blade, Tailwind CSS, dan Alpine.js di atas MariaDB.',
+      'Integrasi pembayaran: token Midtrans Snap, webhook dengan verifikasi signature, dan pengecekan status sebagai cadangan.',
+      'Pengujian: lembar Black Box Testing per user story, dan uji webhook memakai notifikasi Midtrans simulasi.',
+    ],
+
+    stack: ['Laravel 13', 'PHP', 'Blade', 'Alpine.js', 'MariaDB', 'Tailwind CSS', 'Midtrans Snap'],
     links: [['GitHub', 'https://github.com/fajarnugrahaeditya/marketplace_buku']],
     images: ['litera1.webp', 'litera2.webp', 'litera3.webp', 'litera4.webp', 'litera5.webp', 'litera6.webp'],
   },

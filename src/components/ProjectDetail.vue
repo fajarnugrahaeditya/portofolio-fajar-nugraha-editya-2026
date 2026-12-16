@@ -38,6 +38,19 @@ const galleries = computed(() => props.project.galleries ?? [[null, props.projec
 
         <p v-if="project.teamProcess" class="body-3 mt-6 whitespace-pre-line text-ice/80">{{ project.teamProcess }}</p>
 
+        <!-- Alur berurutan (judul diatur lewat flowTitle di data) -->
+        <div v-if="project.flow?.length" class="mt-8">
+          <h3 v-if="project.flowTitle" class="caption-3 uppercase tracking-widest text-tangerine">
+            {{ project.flowTitle }}
+          </h3>
+          <ol
+            class="body-6 flex list-decimal flex-col gap-2 pl-6 text-ice/80"
+            :class="project.flowTitle ? 'mt-4' : 'mt-6'"
+          >
+            <li v-for="step in project.flow" :key="step">{{ step }}</li>
+          </ol>
+        </div>
+
         <!-- Peran dan Kontribusi Saya -->
         <div v-if="project.contributions" class="mt-8">
           <h3 class="caption-3 uppercase tracking-widest text-tangerine">
