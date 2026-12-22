@@ -9,7 +9,7 @@ const toggle = () => { if (!window.getSelection().toString()) open.value = !open
 
 <template>
   <article data-card @click="toggle" class="glass cursor-pointer p-3 transition-colors duration-300 hover:bg-ice/15">
-    <img :src="'/images/' + cert.img" :alt="'Sertifikat ' + cert.name" loading="lazy" data-zoom :data-zoom-group="'sertifikat-' + index" tabindex="0" role="button" aria-haspopup="dialog" class="cursor-zoom-in block h-auto w-full rounded-sm">
+    <img :src="'/images/' + cert.img" :alt="'Sertifikat ' + cert.name" loading="lazy" data-zoom :data-zoom-group="'sertifikat-' + index" tabindex="0" role="button" aria-haspopup="dialog" class="cursor-zoom-in block aspect-[7/5] w-full rounded-sm bg-white object-contain">
     <div class="mt-4 flex items-start justify-between gap-3 px-3">
       <h3 class="heading-6">{{ cert.name }}</h3>
       <button type="button" @click.stop="open = !open" :aria-expanded="open" :aria-controls="'cert-more-' + index" :aria-label="(open ? 'Tutup detail ' : 'Lihat detail ') + cert.name" class="glass grid size-10 shrink-0 place-items-center transition duration-300"><svg viewBox="0 0 24 24" class="size-5 transition-transform duration-500" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg></button>

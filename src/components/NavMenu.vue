@@ -40,11 +40,11 @@ function toggle() {
         </button>
       </Transition>
     </div>
-    <nav id="menu" class="menu glass pointer-events-auto w-fit max-w-full overflow-x-auto p-2 [scrollbar-width:none] lg:overflow-visible" :class="{ open }" :inert="!open" aria-label="Menu utama">
-      <ul class="grid grid-cols-[repeat(5,auto)] gap-y-1 lg:flex lg:items-center">
+    <nav id="menu" class="menu glass pointer-events-auto w-fit max-w-full overflow-x-auto p-2 [scrollbar-width:none] xl:overflow-visible" :class="{ open }" :inert="!open" aria-label="Menu utama">
+      <ul class="grid grid-cols-[repeat(4,auto)] gap-y-1 xl:flex xl:items-center">
         <li v-for="(s, i) in sections" :key="s.id" :style="{ '--i': i }">
           <a :href="'#' + s.id" :data-nav="s.id" :aria-current="activeSection === s.id ? 'true' : 'false'" :ref="(el) => setFirst(el, i)"
-            class="navlink title-4 flex w-full items-center justify-center gap-2 whitespace-nowrap px-1 py-2 text-xs sm:px-3 sm:text-sm lg:px-4">{{ s.short }}</a>
+            class="navlink title-4 flex w-full items-center justify-center gap-2 whitespace-nowrap px-1 py-2 text-xs sm:px-3 sm:text-sm xl:px-2 2xl:px-4">{{ s.short }}</a>
         </li>
       </ul>
     </nav>

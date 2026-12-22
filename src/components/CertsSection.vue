@@ -8,7 +8,7 @@ import CertCard from './CertCard.vue';
     <i class="pxl pxl-b right-[8%] top-10 hidden sm:block" aria-hidden="true"></i>
     <i class="pxl pxl-e left-[3%] bottom-12 hidden sm:block" aria-hidden="true"></i>
     <h2 class="heading-2">Sertifikat</h2>
-    <div class="mt-12 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid items-start gap-4 max-w-5xl sm:grid-cols-2">
       <CertCard v-for="(cert, k) in certs" :key="cert.name" :cert="cert" :index="k" />
     </div>
   </section>

@@ -1,7 +1,7 @@
 // Semua isi konten ada di sini. Teks tidak memakai tanda hubung.
 export const meta = {
-  title: 'Fajar Nugraha Editya | UI/UX Designer',
-  description: 'Portofolio Fajar Nugraha Editya, UI/UX designer: desain Figma, web Laravel, dan pengujian Black Box. Politeknik Negeri Padang.',
+  title: 'Fajar Nugraha Editya | Web Developer | Mobile Developer | UI/UX Designer',
+  description: 'Portofolio Fajar Nugraha Editya, web developer, mobile developer, dan UI/UX designer: web Laravel, aplikasi Flutter, dan desain Figma. Politeknik Negeri Padang.',
 };
 
 // id dipakai sebagai anchor (#id), label untuk tooltip bar kanan, short untuk menu navigasi
@@ -13,6 +13,7 @@ export const sections = [
   { id: 'salsync', label: 'SalSync', short: 'SalSync' },
   { id: 'remind-point', label: 'Remind Point', short: 'Remind' },
   { id: 'litera', label: 'Litera Commerce', short: 'Litera' },
+  { id: 'fasilitra', label: 'Fasilitra', short: 'Fasilitra' },
   { id: 'qa', label: 'Quality Assurance', short: 'QA' },
   { id: 'sertifikat', label: 'Sertifikat', short: 'Sertifikat' },
   { id: 'kontak', label: 'Kontak', short: 'Kontak' },
@@ -20,28 +21,29 @@ export const sections = [
 
 export const hero = {
   period: 'Portofolio 2024–2026',
-  eyebrow: 'UI/UX Designer · Frontend Developer · Quality Assurance',
-  line1: 'UI/UX designer yang memahami',
-  line2: 'kode dan pengujian.',
-  sub: 'Mahasiswa D3 Manajemen Informatika di Politeknik Negeri Padang. Saya merancang di Figma, membangun dengan Laravel dan Tailwind, lalu menguji hasilnya dengan Black Box Testing.',
-  cta: 'Lihat tiga proyek saya',
+  eyebrow: 'Web Developer · Mobile Developer · UI/UX Designer',
+  line1: 'Membangun web dan aplikasi mobile,',
+  line2: 'dengan desain yang dipikirkan.',
+  sub: 'Mahasiswa D3 Manajemen Informatika di Politeknik Negeri Padang. Saya merancang di Figma, membangun web dengan Laravel dan aplikasi mobile dengan Flutter, lalu menguji hasilnya.',
+  cta: 'Lihat proyek saya',
 };
 
 export const about = {
   name: 'Fajar Nugraha Editya',
-  text: 'Saya mahasiswa D3 Manajemen Informatika di Politeknik Negeri Padang. Minat saya ada di UI/UX design, pengembangan aplikasi web, dan Software Quality Assurance. Di proyek kelompok SalSync, saya memegang sekitar 80% desain UI/UX, ikut membangun fitur kasir, dan menguji fitur rekan satu tim.',
+  text: 'Saya mahasiswa D3 Manajemen Informatika di Politeknik Negeri Padang. Minat saya ada di web development, mobile development, dan UI/UX design. Di proyek kelompok SalSync, saya memegang sekitar 80% desain UI/UX, ikut membangun fitur kasir, dan menguji fitur rekan satu tim.',
   photo: 'fotoporto1.webp',
-  interests: ['UI/UX Design', 'Frontend Development', 'Quality Assurance'],
+  interests: ['Web Development', 'Mobile Development', 'UI/UX Design'],
 };
 
-export const roles = ['UI/UX Design', 'Frontend Development', 'Quality Assurance'];
+export const roles = ['Web Development', 'Mobile Development', 'UI/UX Design'];
 
 export const tagline = 'Tidak ada versi pertama yang sempurna. Saya merancang, membangun, menguji, lalu melakukan testing, fixing, dan improvement untuk menghasilkan interface yang lebih baik, functionality yang optimal, dan user experience yang lebih nyaman.';
 
-// Urutan objek ini menentukan urutan kartu di halaman. Kartu terakhir (Soft skills) ada di tengah kolom kanan.
+// Urutan objek ini menentukan urutan kartu di halaman (3 kolom di layar lebar).
 export const skills = {
-  'UI/UX Design': ['Figma', 'User Interface Design', 'Prototyping', 'Interface Layout Design'],
   'Web Development': ['Laravel', 'PHP', 'Vue.js', 'Tailwind CSS'],
+  'Mobile Development': ['Flutter', 'Dart', 'Riverpod', 'Integrasi REST API'],
+  'UI/UX Design': ['Figma', 'User Interface Design', 'Prototyping', 'Interface Layout Design'],
   'Quality Assurance': ['Manual Testing', 'Functional Testing', 'Black Box Testing', 'Test Case Design'],
   'Database dan tools': ['MariaDB / MySQL', 'Git dan GitHub', 'Postman'],
   'Soft skills': ['Problem Solving', 'Analytical Thinking', 'Teamwork', 'Communication', 'Attention to Detail'],
@@ -54,10 +56,11 @@ export const skillGlows = [
   [['pxg-d', 'right-10 top-8'], ['pxg-a', 'right-6 bottom-7']],
   [['pxg-e', 'right-8 top-[32%]'], ['pxg-b', 'right-10 bottom-8']],
   [['pxg-c', 'right-10 top-[42%]'], ['pxg-d', 'right-6 bottom-8']],
+  [['pxg-a', 'right-8 top-10'], ['pxg-e', 'right-6 bottom-10']],
 ];
 
 export const overview = {
-  intro: 'Tiga proyek dengan cakupan kerja yang berbeda. Gulir ke bawah untuk detail tiap proyek.',
+  intro: 'Empat proyek dengan cakupan kerja yang berbeda. Gulir ke bawah untuk detail tiap proyek.',
   items: [
     {
       id: 'salsync', kind: 'Proyek web', title: 'SalSync',
@@ -79,6 +82,13 @@ export const overview = {
       summary: 'Platform tempat penulis indie menerbitkan dan menjual bukunya sendiri, dan tempat pembaca membeli, mengunduh, serta mengulas buku digital. Buku bisa gratis atau berbayar. Admin meninjau buku berbayar sebelum tayang, dan pembayaran berjalan lewat Midtrans. Setelah lunas, buku masuk Pustaka Saya dan royalti penulis tercatat.',
       scope: ['Desain UI', 'Coding web', 'Integrasi pembayaran', 'Perancangan database'],
       tech: 'Mencakup desain, coding, dan perancangan sistem. Di sisi desain: antarmuka glassmorphism dengan header, card, dan navbar yang sama di semua peran, responsif di HP dan desktop, dengan menu yang menyesuaikan peran. Di sisi coding: Laravel 13, MariaDB, Tailwind CSS, dan Alpine.js dengan tiga peran (pembaca, penulis, admin) berikut dashboard masing masing. Pembayaran memakai Midtrans Snap (sandbox) dengan webhook yang memverifikasi signature dan mengabaikan notifikasi ganda. Royalti 90% penulis tercatat per transaksi dan tampil di halaman pendapatan penulis. Pembaca yang memiliki buku bisa memberi rating dan ulasan. Rancangan basis datanya berupa ERD 18 tabel, dilengkapi Use Case Diagram dan Process Flow.',
+    },
+    {
+      id: 'fasilitra', kind: 'Proyek aplikasi mobile', title: 'Fasilitra',
+      type: 'Aplikasi pelaporan kerusakan dan pengelolaan fasilitas',
+      summary: 'Aplikasi mobile bagi organisasi untuk mengelola lokasi dan fasilitas, serta menerima laporan masalah fasilitas dari anggotanya lengkap dengan lampiran.',
+      scope: ['Coding mobile', 'REST API', 'Perancangan database'],
+      tech: 'Aplikasi Flutter dengan Riverpod, go_router, dan Dio, terhubung ke REST API Laravel 13 dengan autentikasi token Laravel Sanctum.',
     },
   ],
 };
@@ -192,6 +202,24 @@ export const projects = {
     links: [['GitHub', 'https://github.com/fajarnugrahaeditya/marketplace_buku']],
     images: ['litera1.webp', 'litera2.webp', 'litera3.webp', 'litera4.webp', 'litera5.webp', 'litera6.webp'],
   },
+  fasilitra: {
+    eyebrow: 'Proyek aplikasi mobile',
+    title: 'Fasilitra',
+    orientation: 'portrait',
+    status: 'On progress',
+    summary: 'Aplikasi mobile untuk pelaporan dan pengelolaan fasilitas dalam sebuah organisasi. Anggota bergabung dengan kode undangan, lalu membuat laporan masalah lengkap dengan kategori, lokasi, fasilitas, prioritas, dan lampiran. Satu pengguna bisa tergabung di beberapa organisasi.',
+    pointsTitle: 'Cakupan Sistem',
+    points: [
+      'Registrasi, login, dan logout dengan token Laravel Sanctum, disimpan di secure storage.',
+      'Organisasi: membuat organisasi, mengundang dan bergabung lewat kode, serta mengatur peran dan status anggota.',
+      'Data fasilitas: lokasi, kategori fasilitas, dan daftar fasilitas yang bisa diaktifkan atau dinonaktifkan.',
+      'Laporan: kategori laporan, pembuatan laporan dengan tingkat prioritas, daftar, dan detail.',
+      'Lampiran laporan berupa JPG, PNG, WEBP, atau PDF hingga 5 MB per file.',
+    ],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Dio', 'Laravel 13', 'PHP', 'Laravel Sanctum'],
+    links: [['GitHub', 'https://github.com/fajarnugrahaeditya/fasilitra']],
+    images: ['fasilitra1.webp', 'fasilitra2.webp', 'fasilitra3.webp', 'fasilitra4.webp', 'fasilitra5.webp', 'fasilitra6.webp'],
+  },
 };
 
 export const qa = {
@@ -233,12 +261,20 @@ export const certs = [
     list: [],
   },
   {
-    name: 'Huawei AI for Everyone',
-    desc: 'Digital Talent Academy, diterbitkan 14 November 2026, 3 jam',
+    name: 'Cloud Computing Fundamentals',
+    desc: 'IBM SkillsBuild, diterbitkan 20 Desember 2026',
     img: 'sertifikat3.webp',
-    long: 'Pelatihan pengenalan dasar Artificial Intelligence (AI) yang diselenggarakan oleh Komdigi bekerja sama dengan Huawei selama 3 jam pelatihan.',
+    long: 'Kredensial tingkat intermediate tentang dasar cloud computing dan penerapannya.',
     label: 'Materi yang dipelajari',
-    list: ['Fundamental dan sejarah Artificial Intelligence', 'Pendekatan dan konsep dasar AI', 'Perbedaan Strong AI dan Weak AI', 'Perkembangan teknologi dan penerapan AI', 'Pemanfaatan AI dalam kehidupan sehari hari'],
+    list: ['Layanan cloud dan model deployment', 'Virtualisasi dan orkestrasi', 'Keamanan cloud', 'Konsep container dan deploy aplikasi web ke cloud'],
+  },
+  {
+    name: 'Intro to Machine Learning',
+    desc: 'Kaggle Learn, diterbitkan 20 Desember 2026',
+    img: 'sertifikat4.webp',
+    long: 'Kursus pengantar machine learning dari Kaggle.',
+    label: 'Materi yang dipelajari',
+    list: ['Cara kerja model dan eksplorasi data', 'Membangun dan memvalidasi model', 'Underfitting dan overfitting', 'Random forest'],
   },
 ];
 

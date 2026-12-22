@@ -7,7 +7,7 @@ import { overview } from '../data/portfolio';
     <i class="pxl pxl-b right-[8%] top-12 hidden sm:block" aria-hidden="true"></i>
     <h2 class="heading-2">Daftar proyek</h2>
     <p class="body-3 mt-4 max-w-2xl text-ice/80" data-reveal>{{ overview.intro }}</p>
-    <div class="mt-12 grid gap-4 lg:grid-cols-3">
+    <div class="mt-12 grid gap-4 lg:grid-cols-2">
       <article v-for="(o, i) in overview.items" :key="o.id" data-card class="glass flex flex-col p-6">
         <p class="caption-3 text-tangerine">{{ String(i + 1).padStart(2, '0') }} · {{ o.kind }}</p>
         <h3 class="heading-5 mt-3">{{ o.title }}</h3>
