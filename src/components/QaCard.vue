@@ -17,7 +17,7 @@ const slide = (dir) => track.value.scrollBy({ left: dir * track.value.clientWidt
   <article data-card @click="toggle" class="glass cursor-pointer p-6 transition-colors duration-300 hover:bg-ice/15">
     <div class="relative overflow-hidden">
       <div ref="track" @scroll="onScroll" class="flex snap-x snap-mandatory scroll-smooth overflow-x-auto motion-reduce:scroll-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <img v-for="(im, j) in item.images" :key="im" :src="'/images/' + im" :alt="`Lembar pengujian ${item.code}, halaman ${j + 1} dari ${n}`" loading="lazy" data-zoom :data-zoom-group="'qa-' + item.code" tabindex="0" role="button" aria-haspopup="dialog" class="cursor-zoom-in aspect-[4/3] w-full shrink-0 snap-center bg-deep object-contain">
+        <img v-for="(im, j) in item.images" :key="im" :src="'/images/' + im" :alt="`Lembar pengujian ${item.code}, halaman ${j + 1} dari ${n}`" loading="lazy" data-zoom :data-zoom-group="'qa-' + item.code" tabindex="0" role="button" aria-haspopup="dialog" class="cursor-zoom-in aspect-[3/2] w-full shrink-0 snap-center bg-deep object-contain">
       </div>
       <template v-if="n > 1">
         <Transition name="fade-fast">
@@ -31,10 +31,10 @@ const slide = (dir) => track.value.scrollBy({ left: dir * track.value.clientWidt
     </div>
     <p class="caption-3 mt-4 text-tangerine">{{ item.code }} · 7 dari 7 lulus · {{ item.date }}</p>
     <div class="mt-2 flex items-start justify-between gap-3">
-      <h3 class="heading-6">{{ item.title }}</h3>
+      <h3 class="heading-6 md:min-h-[2lh]">{{ item.title }}</h3>
       <button type="button" @click.stop="open = !open" :aria-expanded="open" :aria-controls="'qa-more-' + index" :aria-label="(open ? 'Tutup detail ' : 'Lihat detail ') + item.code" class="glass grid size-10 shrink-0 place-items-center transition duration-300"><svg viewBox="0 0 24 24" class="size-5 transition-transform duration-500" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg></button>
     </div>
-    <p class="body-6 mt-2 text-ice/70">{{ item.scope }}</p>
+    <p class="body-6 mt-2 text-ice/70 md:min-h-[3lh] lg:min-h-[2lh]">{{ item.scope }}</p>
     <div :id="'qa-more-' + index" class="more" :class="{ open }" :inert="!open">
       <div>
         <div class="body-6 mt-4 flex flex-col gap-4 border-t border-sand/20 pt-4 text-ice/80">

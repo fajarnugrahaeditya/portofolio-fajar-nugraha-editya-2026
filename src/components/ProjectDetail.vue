@@ -11,6 +11,12 @@ const props = defineProps({
 const even = computed(() => props.index % 2 === 1);
 const portrait = computed(() => props.project.orientation === 'portrait');
 const galleries = computed(() => props.project.galleries ?? [[null, props.project.images]]);
+
+// Buka diagram di pratinjau besar; ketiganya bisa digeser
+function openDiagram(index) {
+  const items = props.project.diagrams.map(([label, file]) => ({ src: '/images/' + file, alt: `${label} ${props.project.title}` }));
+  window.dispatchEvent(new CustomEvent('lightbox', { detail: { items, index } }));
+}
 </script>
 
 <template>
@@ -72,7 +78,8 @@ const galleries = computed(() => props.project.galleries ?? [[null, props.projec
           </ul>
         </div>
 
-        <div v-if="project.links?.length" class="mt-6 flex gap-3">
+        <p v-if="project.linksTitle" class="caption-3 mt-6 uppercase tracking-widest text-tangerine">{{ project.linksTitle }}</p>
+        <div v-if="project.links?.length" class="flex gap-3" :class="project.linksTitle ? 'mt-3' : 'mt-6'">
           <a
             v-for="[label, url] in project.links"
             :key="label"
@@ -116,6 +123,11 @@ const galleries = computed(() => props.project.galleries ?? [[null, props.projec
               >
             </template>
           </div>
+        </div>
+
+        <div v-if="project.diagrams" class="-mt-2 grid grid-cols-3 gap-3">
+          <button v-for="([label], k) in project.diagrams" :key="label" type="button" aria-haspopup="dialog"
+            class="glass title-4 cursor-pointer px-2 py-3 text-center" @click="openDiagram(k)">{{ label }}</button>
         </div>
       </div>
     </div>

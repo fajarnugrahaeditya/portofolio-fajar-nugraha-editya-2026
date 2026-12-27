@@ -85,10 +85,10 @@ export const overview = {
     },
     {
       id: 'fasilitra', kind: 'Proyek aplikasi mobile', title: 'Fasilitra',
-      type: 'Aplikasi pelaporan kerusakan dan pengelolaan fasilitas',
-      summary: 'Aplikasi mobile bagi organisasi untuk mengelola lokasi dan fasilitas, serta menerima laporan masalah fasilitas dari anggotanya lengkap dengan lampiran.',
-      scope: ['Coding mobile', 'REST API', 'Perancangan database'],
-      tech: 'Aplikasi Flutter dengan Riverpod, go_router, dan Dio, terhubung ke REST API Laravel 13 dengan autentikasi token Laravel Sanctum.',
+      type: 'Aplikasi pengelolaan fasilitas dan pelaporan kerusakan berbasis organisasi',
+      summary: "Fasilitra merupakan aplikasi mobile yang membantu organisasi mengelola lokasi dan fasilitas serta menangani laporan kerusakan secara terstruktur. Anggota dapat bergabung ke organisasi melalui kode undangan, melihat data fasilitas, dan mengirim laporan masalah lengkap dengan kategori, tingkat prioritas, lokasi, serta lampiran bukti. Pengelola dapat mengatur anggota, memantau status laporan, dan meninjau riwayat aktivitas untuk mendukung proses penanganan fasilitas.",
+      scope: ['Pengembangan mobile', 'REST API', 'Perancangan database', 'Integrasi backend'],
+      tech: "Dikembangkan menggunakan Flutter dan Dart dengan Riverpod untuk pengelolaan state, serta GoRouter dan Dio untuk navigasi dan komunikasi API. Backend dibangun menggunakan Laravel 13 dengan Laravel Sanctum sebagai autentikasi berbasis token dan MySQL sebagai basis data.",
     },
   ],
 };
@@ -98,6 +98,11 @@ export const overview = {
 // flow = daftar langkah berurutan (opsional), judulnya lewat flowTitle.
 export const projects = {
   salsync: {
+    diagrams: [
+      ['ERD', 'erd_salsync.webp'],
+      ['Use Case', 'usecase_salsync.webp'],
+      ['Process Flow', 'processflow_salsync.webp'],
+    ],
     eyebrow: 'Proyek kelompok · Mitra: Kripik Balado Salsabila',
     title: 'SalSync',
     status: 'On progress 70%, deployment planned, team project',
@@ -162,6 +167,11 @@ export const projects = {
   },
 
   litera: {
+    diagrams: [
+      ['ERD', 'erd_litera.webp'],
+      ['Use Case', 'usecase_litera.webp'],
+      ['Process Flow', 'processflow_litera.webp'],
+    ],
     eyebrow: 'Proyek web',
     title: 'Litera Commerce',
     status: 'On progress, Midtrans sandbox payment, deployment planned',
@@ -206,17 +216,22 @@ export const projects = {
     eyebrow: 'Proyek aplikasi mobile',
     title: 'Fasilitra',
     orientation: 'portrait',
-    status: 'On progress',
-    summary: 'Aplikasi mobile untuk pelaporan dan pengelolaan fasilitas dalam sebuah organisasi. Anggota bergabung dengan kode undangan, lalu membuat laporan masalah lengkap dengan kategori, lokasi, fasilitas, prioritas, dan lampiran. Satu pengguna bisa tergabung di beberapa organisasi.',
+    status: 'Dalam pengembangan',
+    summary: "Fasilitra adalah aplikasi mobile untuk pengelolaan fasilitas dan pelaporan kerusakan dalam suatu organisasi. Aplikasi ini menyediakan pengelolaan organisasi beserta anggota berdasarkan peran, struktur lokasi, kategori, dan data fasilitas. Anggota dapat membuat laporan kerusakan dengan menentukan fasilitas terkait, kategori masalah, tingkat prioritas, deskripsi, serta melampirkan foto atau dokumen pendukung. Setiap laporan dilengkapi status penanganan dan riwayat aktivitas sehingga proses tindak lanjut dapat dipantau secara lebih terorganisasi.",
     pointsTitle: 'Cakupan Sistem',
     points: [
-      'Registrasi, login, dan logout dengan token Laravel Sanctum, disimpan di secure storage.',
-      'Organisasi: membuat organisasi, mengundang dan bergabung lewat kode, serta mengatur peran dan status anggota.',
-      'Data fasilitas: lokasi, kategori fasilitas, dan daftar fasilitas yang bisa diaktifkan atau dinonaktifkan.',
-      'Laporan: kategori laporan, pembuatan laporan dengan tingkat prioritas, daftar, dan detail.',
-      'Lampiran laporan berupa JPG, PNG, WEBP, atau PDF hingga 5 MB per file.',
+      "Autentikasi dan hak akses: Registrasi, login, dan logout menggunakan Laravel Sanctum. Token autentikasi disimpan melalui secure storage untuk menjaga sesi pengguna.",
+      "Manajemen organisasi: Membuat organisasi, bergabung melalui kode undangan, mengelola anggota, serta mengatur peran dan status keanggotaan.",
+      "Pengelolaan lokasi dan fasilitas: Mengelola struktur lokasi bertingkat seperti gedung dan lantai, kategori fasilitas, data fasilitas, serta kondisi fasilitas yang dapat diperbarui atau dinonaktifkan.",
+      "Pelaporan kerusakan: Membuat, melihat, dan mengelola laporan berdasarkan kategori, lokasi, fasilitas, serta tingkat prioritas. Status laporan mencakup proses menunggu, dikerjakan, ditunda, selesai, dibuka kembali, dan ditolak.",
+      "Lampiran dan riwayat aktivitas: Mendukung unggahan JPG, PNG, WEBP, dan PDF hingga 5 MB per file. Setiap laporan memiliki riwayat aktivitas untuk mencatat perubahan dan proses penanganannya.",
     ],
-    stack: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Dio', 'Laravel 13', 'PHP', 'Laravel Sanctum'],
+    stack: [
+      'Mobile Development: Flutter, Dart, Riverpod, GoRouter, Dio',
+      'Backend Development: Laravel 13, PHP, Laravel Sanctum, REST API',
+      'Database & Tools: MySQL, Docker, Git, GitHub',
+    ],
+    linksTitle: 'Repositori',
     links: [['GitHub', 'https://github.com/fajarnugrahaeditya/fasilitra']],
     images: ['fasilitra1.webp', 'fasilitra2.webp', 'fasilitra3.webp', 'fasilitra4.webp', 'fasilitra5.webp', 'fasilitra6.webp'],
   },

@@ -78,7 +78,7 @@ onBeforeUnmount(() => {
       <button v-show="i > 0" type="button" @click="go(-1)" aria-label="Foto sebelumnya" class="absolute left-4 top-1/2 -translate-y-1/2 grid size-12 place-items-center border border-sand/30 bg-deep/70 text-white backdrop-blur-md transition-colors duration-300 hover:bg-deep/90"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
       <button v-show="i < items.length - 1" type="button" @click="go(1)" aria-label="Foto berikutnya" class="absolute right-4 top-1/2 -translate-y-1/2 grid size-12 place-items-center border border-sand/30 bg-deep/70 text-white backdrop-blur-md transition-colors duration-300 hover:bg-deep/90"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <figure class="flex max-h-full max-w-full flex-col items-center gap-3" @click.self="close">
-        <img :src="cur.src" :alt="cur.alt" class="max-h-[80vh] max-w-[92vw] object-contain">
+        <img :src="cur.src" :alt="cur.alt" class="max-h-[80vh] max-w-[92vw] bg-white object-contain">
         <figcaption class="body-6 text-center text-ice/80">{{ cur.alt }}</figcaption>
       </figure>
     </div>
