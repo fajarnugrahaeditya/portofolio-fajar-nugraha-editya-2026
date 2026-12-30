@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { sections } from '../data/portfolio';
 import { activeSection } from '../lib/state';
 
@@ -9,6 +9,43 @@ const open = ref(false);
 const seen = ref(false);
 const first = ref(null);
 const home = computed(() => activeSection.value === 'beranda');
+
+// Logo digambar sebagai SVG: tiang tetap diam, dua garis F berpindah membentuk panah.
+// Titik tiap garis berurutan: kiri atas, kanan atas, kanan bawah, kiri bawah (koordinat logo 288 x 288).
+const bars = [
+  { f: [109, 70, 267, 71, 239, 108, 127, 108], arrow: [108, 76, 250, 146, 207, 168, 109, 119] },
+  { f: [128, 119, 178, 119, 206, 157, 108, 157], arrow: [109, 174, 153, 152, 195, 173, 108, 217] },
+];
+const DURATION = 550; // lama gerak tiap garis (ms)
+const STAGGER = 90; // jeda garis kedua (ms)
+
+const progress = ref([0, 0]); // 0 = bentuk F, 1 = bentuk panah
+const points = computed(() => bars.map(({ f, arrow }, b) => f.map((v, n) => v + (arrow[n] - v) * progress.value[b]).join(' ')));
+let frame = 0;
+
+watch(open, (isOpen) => {
+  cancelAnimationFrame(frame);
+  const to = isOpen ? 1 : 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    progress.value = [to, to];
+    return;
+  }
+  const from = [...progress.value];
+  let start;
+  const step = (now) => {
+    start ??= now;
+    let running = false;
+    progress.value = from.map((p, b) => {
+      const t = Math.min(Math.max((now - start - b * STAGGER) / DURATION, 0), 1);
+      if (t < 1) running = true;
+      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+      return p + (to - p) * eased;
+    });
+    if (running) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+});
+onBeforeUnmount(() => cancelAnimationFrame(frame));
 
 const setFirst = (el, i) => { if (i === 0) first.value = el; };
 
@@ -22,9 +59,11 @@ function toggle() {
 <template>
   <div class="pointer-events-none fixed left-6 right-6 top-6 z-50 flex flex-col items-start gap-3 sm:right-auto sm:flex-row sm:items-center">
     <div class="pointer-events-auto relative shrink-0">
-      <button type="button" @click="toggle" :aria-expanded="open" aria-controls="menu" aria-label="Menu" class="relative size-12">
-        <img src="/images/logoporto01.webp" alt="" class="absolute inset-0 size-12 transition-opacity duration-500" :class="{ 'opacity-0': open }">
-        <img src="/images/logoporto02.webp" alt="" class="absolute inset-0 size-12 opacity-0 transition-opacity duration-500" :class="{ 'opacity-100': open }">
+      <button type="button" @click="toggle" :aria-expanded="open" aria-controls="menu" aria-label="Menu" class="logo-btn relative size-12 cursor-pointer">
+        <svg viewBox="0 0 288 288" class="size-full fill-tangerine" aria-hidden="true">
+          <polygon points="60 51 98 70 98 222 61 241" />
+          <polygon v-for="(p, b) in points" :key="b" :points="p" />
+        </svg>
       </button>
       <!-- Petunjuk yang bisa diklik: di Beranda di kanan logo, di halaman lain pindah ke bawah logo. Hilang setelah klik pertama -->
       <Transition name="fade">
@@ -50,3 +89,13 @@ function toggle() {
     </nav>
   </div>
 </template>
+
+<style scoped>
+.logo-btn { transition: transform 0.15s ease; }
+.logo-btn:hover { transform: scale(1.08); }
+.logo-btn:active { transform: scale(0.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-btn { transition: none; }
+}
+</style>
