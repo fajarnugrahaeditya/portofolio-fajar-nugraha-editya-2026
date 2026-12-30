@@ -12,10 +12,12 @@ const even = computed(() => props.index % 2 === 1);
 const portrait = computed(() => props.project.orientation === 'portrait');
 const galleries = computed(() => props.project.galleries ?? [[null, props.project.images]]);
 
-// Buka diagram di pratinjau besar; ketiganya bisa digeser
-function openDiagram(index) {
-  const items = props.project.diagrams.map(([label, file]) => ({ src: '/images/' + file, alt: `${label} ${props.project.title}` }));
-  window.dispatchEvent(new CustomEvent('lightbox', { detail: { items, index } }));
+// Satu gambar langsung tampil besar; lebih dari satu tampil sebagai grid dulu
+function openDiagram([label, files]) {
+  const grid = Array.isArray(files);
+  const list = grid ? files : [[`${label} ${props.project.title}`, files]];
+  const items = list.map(([alt, file]) => ({ src: '/images/' + file, alt }));
+  window.dispatchEvent(new CustomEvent('lightbox', { detail: { items, index: 0, grid } }));
 }
 </script>
 
@@ -126,8 +128,8 @@ function openDiagram(index) {
         </div>
 
         <div v-if="project.diagrams" class="-mt-2 grid grid-cols-3 gap-3">
-          <button v-for="([label], k) in project.diagrams" :key="label" type="button" aria-haspopup="dialog"
-            class="glass title-4 cursor-pointer px-2 py-3 text-center" @click="openDiagram(k)">{{ label }}</button>
+          <button v-for="diagram in project.diagrams" :key="diagram[0]" type="button" aria-haspopup="dialog"
+            class="glass title-4 cursor-pointer px-2 py-3 text-center" @click="openDiagram(diagram)">{{ diagram[0] }}</button>
         </div>
       </div>
     </div>

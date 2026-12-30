@@ -100,8 +100,19 @@ export const projects = {
   salsync: {
     diagrams: [
       ['ERD', 'erd_salsync.webp'],
-      ['Use Case', 'usecase_salsync.webp'],
-      ['Process Flow', 'processflow_salsync.webp'],
+      // lebih dari satu gambar: [judul, file], tampil sebagai grid
+      ['Use Case', [
+        ['Main System Use Case', 'usecase_salsync.webp'],
+        ['Finance, HR & User Management Use Case', 'usecase_salsync_finance.webp'],
+        ['Inventory & Production Use Case', 'usecase_salsync_inventory.webp'],
+        ['Sales Management Use Case', 'usecase_salsync_sales.webp'],
+      ]],
+      ['Process Flow', [
+        ['Main System Process Flow', 'processflow_salsync.webp'],
+        ['Sales Process Flow', 'processflow_salsync_sales.webp'],
+        ['Online Sales Process Flow', 'processflow_salsync_online.webp'],
+        ['Inventory Process Flow', 'processflow_salsync_inventory.webp'],
+      ]],
     ],
     eyebrow: 'Proyek kelompok · Mitra: Kripik Balado Salsabila',
     title: 'SalSync',
@@ -170,7 +181,11 @@ export const projects = {
     diagrams: [
       ['ERD', 'erd_litera.webp'],
       ['Use Case', 'usecase_litera.webp'],
-      ['Process Flow', 'processflow_litera.webp'],
+      ['Process Flow', [
+        ['Process Flow Penerbitan', 'processflow_litera_penerbitan.webp'],
+        ['Process Flow Pembelian', 'processflow_litera_pembelian.webp'],
+        ['Process Flow Refund', 'processflow_litera_refund.webp'],
+      ]],
     ],
     eyebrow: 'Proyek web',
     title: 'Litera Commerce',
